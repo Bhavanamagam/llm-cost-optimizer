@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "See how much you could save on your AI API bill, using official prices and plain math.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"

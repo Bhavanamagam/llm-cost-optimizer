@@ -10,6 +10,7 @@ import { STORAGE_KEY, loadLines, newLine, validateLine } from "@/lib/workload";
 import type { IntakeResult } from "@/lib/intake";
 import IntakeBox from "./IntakeBox";
 import Results from "./Results";
+import ShareReport from "./ShareReport";
 import WorkloadForm from "./WorkloadForm";
 
 export default function Calculator() {
@@ -40,7 +41,7 @@ export default function Calculator() {
     }
   }, [lines]);
 
-  const { analysis, problems } = useMemo(() => {
+  const { analysis, problems, validLines } = useMemo(() => {
     const problems: Record<string, string[]> = {};
     const valid: WorkloadLine[] = [];
     for (const line of lines) {
@@ -48,11 +49,11 @@ export default function Calculator() {
       if (p.length > 0) problems[line.id] = p;
       else valid.push(line);
     }
-    if (valid.length === 0) return { analysis: null, problems };
+    if (valid.length === 0) return { analysis: null, problems, validLines: valid };
     try {
-      return { analysis: analyseWorkload(valid, MODELS, TIERS), problems };
+      return { analysis: analyseWorkload(valid, MODELS, TIERS), problems, validLines: valid };
     } catch {
-      return { analysis: null, problems };
+      return { analysis: null, problems, validLines: valid };
     }
   }, [lines]);
 
@@ -68,7 +69,11 @@ export default function Calculator() {
         <div>
           <h2 className="mb-3 text-lg font-semibold">Your savings</h2>
           {analysis ? (
-            <Results analysis={analysis} />
+            <div className="space-y-6">
+              <Results analysis={analysis} />
+              {/* The key resets the box when the numbers change, so a link never shows old numbers. */}
+              <ShareReport key={JSON.stringify(validLines)} lines={validLines} />
+            </div>
           ) : (
             <p className="rounded-xl border border-dashed border-gray-300 bg-white p-6 text-sm text-gray-600">
               Fill in your requests and tokens to see your savings.
