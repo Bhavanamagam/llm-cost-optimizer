@@ -7,6 +7,8 @@ import { MODELS } from "@/lib/prices";
 import { TIERS } from "@/lib/tiers";
 import type { WorkloadLine } from "@/lib/types";
 import { STORAGE_KEY, loadLines, newLine, validateLine } from "@/lib/workload";
+import type { IntakeResult } from "@/lib/intake";
+import IntakeBox from "./IntakeBox";
 import Results from "./Results";
 import WorkloadForm from "./WorkloadForm";
 
@@ -21,6 +23,14 @@ export default function Calculator() {
       return [newLine()];
     }
   });
+
+  // Fields the AI guessed, so the form can ask the user to check them.
+  const [inferred, setInferred] = useState<Record<string, string[]>>({});
+
+  function handleIntake(result: IntakeResult) {
+    setLines(result.lines);
+    setInferred(result.inferred);
+  }
 
   useEffect(() => {
     try {
@@ -48,10 +58,12 @@ export default function Calculator() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 text-gray-900">
+      <IntakeBox onResult={handleIntake} />
+
       <div className="grid gap-8 lg:grid-cols-2">
         <div>
           <h2 className="mb-3 text-lg font-semibold">Your usage</h2>
-          <WorkloadForm lines={lines} onChange={setLines} problems={problems} />
+          <WorkloadForm lines={lines} onChange={setLines} problems={problems} inferred={inferred} />
         </div>
         <div>
           <h2 className="mb-3 text-lg font-semibold">Your savings</h2>

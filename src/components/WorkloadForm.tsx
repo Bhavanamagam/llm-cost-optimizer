@@ -20,7 +20,20 @@ interface Props {
   lines: WorkloadLine[];
   onChange: (lines: WorkloadLine[]) => void;
   problems: Record<string, string[]>;
+  // Fields the AI guessed, per line id. Shown so the user can check them.
+  inferred?: Record<string, string[]>;
 }
+
+const FIELD_LABELS: Record<string, string> = {
+  modelId: "model",
+  requestsPerMonth: "requests per month",
+  avgInputTokens: "input tokens",
+  avgOutputTokens: "output tokens",
+  task: "task type",
+  quality: "quality requirement",
+  repeatedPrefixShare: "repeated prefix",
+  batchableShare: "batchable work",
+};
 
 const inputClass =
   "w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600";
@@ -35,7 +48,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
   );
 }
 
-export default function WorkloadForm({ lines, onChange, problems }: Props) {
+export default function WorkloadForm({ lines, onChange, problems, inferred = {} }: Props) {
   function update(id: string, patch: Partial<WorkloadLine>) {
     onChange(lines.map((l) => (l.id === id ? { ...l, ...patch } : l)));
   }
@@ -59,6 +72,13 @@ export default function WorkloadForm({ lines, onChange, problems }: Props) {
               Remove
             </button>
           </div>
+
+          {inferred[line.id]?.length ? (
+            <p className="mb-3 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              The AI guessed: {inferred[line.id].map((f) => FIELD_LABELS[f] ?? f).join(", ")}. Please check{" "}
+              {inferred[line.id].length === 1 ? "it" : "them"}.
+            </p>
+          ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Model you use today">
