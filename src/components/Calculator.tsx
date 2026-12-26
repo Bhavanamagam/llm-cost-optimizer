@@ -48,14 +48,6 @@ export default function Calculator() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 text-gray-900">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold">LLM Cost Optimizer</h1>
-        <p className="mt-2 max-w-2xl text-gray-600">
-          Tell us how you use AI APIs. We calculate what you pay today and how much you could save, using
-          official list prices and plain math. No AI is used in the calculation.
-        </p>
-      </header>
-
       <div className="grid gap-8 lg:grid-cols-2">
         <div>
           <h2 className="mb-3 text-lg font-semibold">Your usage</h2>
