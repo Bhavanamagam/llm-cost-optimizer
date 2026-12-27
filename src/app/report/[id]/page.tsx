@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Results from "@/components/Results";
-import { analyseWorkload } from "@/lib/engine";
+import { analyseWorkload, analyseWorkloadWithinProvider } from "@/lib/engine";
 import { MODELS } from "@/lib/prices";
 import { headline } from "@/lib/report";
 import { siteUrl } from "@/lib/site";
@@ -47,7 +47,8 @@ async function ReportContent({ params }: Props) {
   const report = await getReport(id);
   if (!report) notFound();
 
-  const analysis = analyseWorkload(report.lines, MODELS, TIERS);
+  const analysis = analyseWorkloadWithinProvider(report.lines, MODELS, TIERS);
+  const crossProvider = analyseWorkload(report.lines, MODELS, TIERS);
   const date = new Date(report.createdAt).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -65,7 +66,7 @@ async function ReportContent({ params }: Props) {
           company name is stored with it.
         </p>
       </header>
-      <Results analysis={analysis} />
+      <Results analysis={analysis} crossProvider={crossProvider} />
       <div className="mt-8 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
         <p className="text-sm text-gray-700">Want numbers for your own usage?</p>
         <Link

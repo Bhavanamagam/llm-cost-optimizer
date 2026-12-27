@@ -44,13 +44,27 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: "go
   );
 }
 
-export default function Results({ analysis }: { analysis: WorkloadAnalysis }) {
+// Shown only when switching provider would save clearly more than staying put.
+function worthShowing(stay: WorkloadAnalysis, other: WorkloadAnalysis | undefined): other is WorkloadAnalysis {
+  if (!other) return false;
+  const extra = stay.optimisedMonthly - other.optimisedMonthly;
+  return extra >= 50 && extra >= stay.optimisedMonthly * 0.1;
+}
+
+export default function Results({
+  analysis,
+  crossProvider,
+}: {
+  analysis: WorkloadAnalysis;
+  crossProvider?: WorkloadAnalysis;
+}) {
   const band = classifySavings(analysis.monthlySavings);
   const levers = (Object.keys(analysis.byLever) as (keyof LeverSavings)[]).map((key) => ({
     key,
     amount: analysis.byLever[key],
   }));
   const leverTotal = levers.reduce((s, l) => s + Math.max(0, l.amount), 0);
+  const veryLarge = analysis.currentMonthly > 0 && analysis.optimisedMonthly < analysis.currentMonthly * 0.1;
 
   return (
     <div className="space-y-6">
@@ -60,6 +74,15 @@ export default function Results({ analysis }: { analysis: WorkloadAnalysis }) {
         <Stat label="Savings per year" value={formatUsd(analysis.annualSavings)} tone="good" />
       </div>
 
+      {veryLarge ? (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <p className="font-semibold">This is a very large saving. Please test before you switch.</p>
+          <p className="mt-1">
+            The suggested models are far cheaper at list price. Run them on your own real prompts and compare
+            the answers first. Quality depends on your data, and no table can promise it.
+          </p>
+        </div>
+      ) : null}
       {band === "meterline" ? (
         <div className="rounded-xl border border-green-300 bg-green-50 p-4 text-sm text-green-900">
           <p className="font-semibold">This is a large saving.</p>
@@ -74,6 +97,19 @@ export default function Results({ analysis }: { analysis: WorkloadAnalysis }) {
           <p className="font-semibold">You are already running efficiently.</p>
           <p className="mt-1">
             The possible savings are under $50 a month, so optimising may not be worth your time right now.
+          </p>
+        </div>
+      ) : null}
+
+      {worthShowing(analysis, crossProvider) ? (
+        <div className="rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-800 shadow-sm">
+          <p className="font-semibold text-gray-900">Willing to change provider?</p>
+          <p className="mt-1">
+            The numbers above keep each workload with the provider you use today, so nobody has to rewrite an
+            integration. Across all providers the cheapest option that meets your quality bar would bring you to{" "}
+            <strong>{formatUsd(crossProvider.optimisedMonthly)}</strong> a month, which is{" "}
+            {formatUsd(analysis.optimisedMonthly - crossProvider.optimisedMonthly)} less. That also means new SDK
+            code, new prompts and fresh quality testing.
           </p>
         </div>
       ) : null}

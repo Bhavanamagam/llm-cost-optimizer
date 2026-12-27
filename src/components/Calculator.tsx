@@ -2,7 +2,7 @@
 // Put this file at src/components/Calculator.tsx
 
 import { useEffect, useMemo, useState } from "react";
-import { analyseWorkload } from "@/lib/engine";
+import { analyseWorkload, analyseWorkloadWithinProvider } from "@/lib/engine";
 import { MODELS } from "@/lib/prices";
 import { TIERS } from "@/lib/tiers";
 import type { WorkloadLine } from "@/lib/types";
@@ -41,7 +41,7 @@ export default function Calculator() {
     }
   }, [lines]);
 
-  const { analysis, problems, validLines } = useMemo(() => {
+  const { analysis, crossProvider, problems, validLines } = useMemo(() => {
     const problems: Record<string, string[]> = {};
     const valid: WorkloadLine[] = [];
     for (const line of lines) {
@@ -49,11 +49,16 @@ export default function Calculator() {
       if (p.length > 0) problems[line.id] = p;
       else valid.push(line);
     }
-    if (valid.length === 0) return { analysis: null, problems, validLines: valid };
+    if (valid.length === 0) return { analysis: null, crossProvider: null, problems, validLines: valid };
     try {
-      return { analysis: analyseWorkload(valid, MODELS, TIERS), problems, validLines: valid };
+      return {
+        analysis: analyseWorkloadWithinProvider(valid, MODELS, TIERS),
+        crossProvider: analyseWorkload(valid, MODELS, TIERS),
+        problems,
+        validLines: valid,
+      };
     } catch {
-      return { analysis: null, problems, validLines: valid };
+      return { analysis: null, crossProvider: null, problems, validLines: valid };
     }
   }, [lines]);
 
@@ -70,7 +75,7 @@ export default function Calculator() {
           <h2 className="mb-3 text-lg font-semibold">Your savings</h2>
           {analysis ? (
             <div className="space-y-6">
-              <Results analysis={analysis} />
+              <Results analysis={analysis} crossProvider={crossProvider ?? undefined} />
               {/* The key resets the box when the numbers change, so a link never shows old numbers. */}
               <ShareReport key={JSON.stringify(validLines)} lines={validLines} />
             </div>

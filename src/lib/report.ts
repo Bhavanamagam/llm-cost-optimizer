@@ -2,7 +2,7 @@
 // Pure helpers for shareable reports: ids, validation, and the headline text.
 // A saved report holds ONLY the usage numbers. No email, no company, no name.
 
-import { analyseWorkload } from "./engine";
+import { analyseWorkloadWithinProvider } from "./engine";
 import { MODELS } from "./prices";
 import { TIERS } from "./tiers";
 import type { WorkloadLine } from "./types";
@@ -54,7 +54,7 @@ export interface ReportSummary {
 
 // Always recomputed on the server from the lines. We never trust numbers from a browser.
 export function summariseLines(lines: WorkloadLine[]): ReportSummary {
-  const a = analyseWorkload(lines, MODELS, TIERS);
+  const a = analyseWorkloadWithinProvider(lines, MODELS, TIERS);
   return {
     currentMonthly: a.currentMonthly,
     optimisedMonthly: a.optimisedMonthly,

@@ -195,12 +195,7 @@ export function analyseLine(
   };
 }
 
-export function analyseWorkload(
-  lines: WorkloadLine[],
-  models: ModelPrice[],
-  tiers: TierTable,
-): WorkloadAnalysis {
-  const results = lines.map((l) => analyseLine(l, models, tiers));
+function combine(results: LineAnalysis[]): WorkloadAnalysis {
   const byLever: LeverSavings = {
     downgrade: 0,
     routing: 0,
@@ -223,6 +218,36 @@ export function analyseWorkload(
     annualSavings: (currentMonthly - optimisedMonthly) * 12,
     byLever,
   };
+}
+
+// Looks across ALL providers. Gives the biggest possible saving, but switching
+// provider means new SDK code, new prompts and new quality testing.
+export function analyseWorkload(
+  lines: WorkloadLine[],
+  models: ModelPrice[],
+  tiers: TierTable,
+): WorkloadAnalysis {
+  return combine(lines.map((l) => analyseLine(l, models, tiers)));
+}
+
+// The realistic default: each workload stays with its CURRENT provider and only
+// moves between that provider's own models. Nobody has to rewrite integrations.
+export function analyseWorkloadWithinProvider(
+  lines: WorkloadLine[],
+  models: ModelPrice[],
+  tiers: TierTable,
+): WorkloadAnalysis {
+  return combine(
+    lines.map((l) => {
+      const current = models.find((m) => m.id === l.modelId);
+      if (!current) throw new Error(`Unknown model: ${l.modelId}`);
+      return analyseLine(
+        l,
+        models.filter((m) => m.provider === current.provider),
+        tiers,
+      );
+    }),
+  );
 }
 
 // Honest messaging rules from the brief.
