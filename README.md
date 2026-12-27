@@ -8,12 +8,14 @@ It is built for engineers and founders whose LLM bill is growing, and as a lead-
 
 ## Screenshots and demo
 
-<!-- TODO (you): add 3 or more screenshots to a folder named docs/screenshots and link them here, then add the video link. -->
+![Home](docs/screenshots/home.png)
+![Results](docs/screenshots/results.png)
+![Report](docs/screenshots/report.png)
 1. Home page with the plain-English box and form: `docs/screenshots/home.png`
 2. Results with the savings breakdown: `docs/screenshots/results.png`
 3. A shared report page and its link preview: `docs/screenshots/report.png`
 
-**Demo video:** TODO add link
+**Demo video:** https://drive.google.com/file/d/1ysvb872shP3nFZMU-JBe9PyTZDv-Nhkz/view?usp=drive_link
 
 ## What it does
 
