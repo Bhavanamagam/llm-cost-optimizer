@@ -17,6 +17,8 @@ It is built for engineers and founders whose LLM bill is growing, and as a lead-
 
 **Demo video:** https://drive.google.com/file/d/1ysvb872shP3nFZMU-JBe9PyTZDv-Nhkz/view?usp=drive_link
 
+**Lighthouse (mobile, 2026-12-27):** Performance 97, Accessibility 100, Best Practices 100.
+
 ## What it does
 
 1. Describe your usage in plain English (or fill the form by hand). The form survives a page reload.
