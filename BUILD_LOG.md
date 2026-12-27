@@ -29,4 +29,33 @@
 **Stuck on:** Peer dependency conflict while installing Vitest, fixed by upgrading @types/node to version 22. Also had an old local folder with the same name, so I renamed it.
 **Tomorrow:** Build the price table with official sources and the workload form.
 
+Day 5 — 2026-12-25
+
+Hours worked: 6.5
+Shipped today: Built the model price table: 17 models from 6 providers, each with an official pricing link. Wrote the quality tiers by model size, PRICING_SOURCES.md and a draft of MODEL_TIERS.md, plus tests for the price table. Wrote the Day 3 and Day 4 log entries. Interviewed people about how they pay for LLM APIs and learned that many only use free tiers.
+Learned: Official pricing pages differ a lot in layout, and some do not show a price at all (Groq had no public price, so I used Together AI for open-weight models). DeepSeek has no mid-tier model.
+Stuck on: Finding people who really pay for LLM APIs. Most people I messaged use free tiers or did not answer.
+Tomorrow: Workload form, results page, GitHub Actions, and the first Vercel deployment.
+
+Day 6 — 2026-12-26
+
+Hours worked: 7 approx
+Shipped today: Workload form that survives a reload, results page, GitHub Actions (lint, type check, tests), live deployment on Vercel, a fix so the page heading is rendered on the server, the AI intake with validation, rate limits and a manual fallback, and the shareable report page with a link preview image stored in Supabase. 37 tests.
+Learned: A secret that "does not work" is often a typing mistake: I had typed the first letters of my API key myself in front of the pasted key. Check a secret's length and prefix before blaming the code. Also, the type-check on GitHub failed because a Next.js helper type is only generated when the dev server runs, so CI needs a step that generates it.
+Stuck on: The AI helper failing with "API key not valid" for a long time. Also pasted code into the wrong file once.
+Tomorrow: Fix the unrealistic savings numbers, email capture, and all the documents.
+
+Day 7 — 2026-12-27
+
+Hours worked: 
+Shipped today: Changed recommendations to stay within the current provider after seeing a 99% saving that I did not believe. Wrote README, ARCHITECTURE, TESTS, GTM, UNIT_ECONOMICS, LANDING_COPY, METRICS, RETRO, and the customer conversation notes. (Edit this list to match what you really finished.)
+Learned: (write one real thing)
+Stuck on: (write what blocked you, or "nothing")
+Tomorrow: Submitted.
+
+Assumptions
+Day 1 is 2026-12-21; deadline assumed 2026-12-27, 11:59 PM IST (release date + 6 days).
+Prices are list prices at the date checked in PRICING_SOURCES.md. Cache writes are not modelled, only cache reads.
+Quality tiers are by model size, as a judgement. They are explained in MODEL_TIERS.md.
+Meterline's gross margin, customer size and funnel rates in UNIT_ECONOMICS.md are my own assumptions, not data.
 
