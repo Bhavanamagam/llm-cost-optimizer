@@ -22,7 +22,7 @@ Small text under the button: *No account. Your email is asked for only after you
 ## FAQ
 
 **Is my data stored?**
-The text you type is sent to Google's Gemini API to fill in the form, and we do not keep it. Your form is saved only in your own browser. If you create a share link, we store the usage numbers and the savings on a public page that anyone with the link can open. It never contains your email, name or company. If you save the report by email, we store your email with that report so we can send it to you. Do not paste secrets or customer data into the text box.
+The text you type is sent to Google's Gemini API to fill in the form, and we do not keep it. Your form is saved only in your own browser. If you create a share link, we store the usage numbers and the savings on a public page that anyone with the link can open. It never contains your email, name or company. If you choose to save the report, we store your email (and the optional company, role and spend range you give) with that report so Meterline can follow up about it. We do not sell it. We do not send automatic emails yet. Do not paste secrets or customer data into the text box.
 
 **How accurate is this?**
 The prices come from each provider's official pricing page, and every price has a link and a check date in the repository. The math is plain code with automated tests. What we cannot know is whether a cheaper model is good enough for your prompts, so the result is an estimate. Test a cheaper model on your own real requests before you switch.

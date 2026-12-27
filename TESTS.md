@@ -1,6 +1,6 @@
 # Tests
 
-**37 automated tests** in 6 files, run with Vitest. They also run on every push to `main` in GitHub Actions, together with lint and the type check (`.github/workflows/ci.yml`).
+**43 automated tests** in 7 files, run with Vitest. They also run on every push to `main` in GitHub Actions, together with lint and the type check (`.github/workflows/ci.yml`).
 
 ## How to run
 
@@ -78,6 +78,17 @@ npx tsc --noEmit
 | rejects anything that is not a sensible list of valid lines | Bad, empty, too many or absurd lines are refused. |
 | recomputes the totals so that savings equal current minus optimised | The server recomputes totals and never trusts the browser. |
 | says 'already efficient' for savings under $50 a month | The honesty rule also applies to the link preview. |
+
+## Email capture (6 tests): `src/lib/lead.test.ts`
+
+| Test | What it covers |
+|---|---|
+| accepts a valid email, trims it and lowercases it | Normal emails are cleaned. |
+| rejects emails that are not emails | Empty, no `@`, spaces, double dots and very long addresses are refused. |
+| rejects a missing or malformed report id | An email can only be attached to a valid report id. |
+| silently flags a bot that fills the hidden field | The hidden form field catches simple bots. |
+| cleans optional fields: trims, limits length, drops control characters | Company and role cannot carry junk or huge text. |
+| keeps only known spend bands, and wants a call only when exactly true | Only the allowed choices are stored. |
 
 ## Not covered
 

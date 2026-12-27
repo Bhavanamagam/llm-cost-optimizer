@@ -2,7 +2,7 @@
 // Put this file at src/components/Calculator.tsx
 
 import { useEffect, useMemo, useState } from "react";
-import { analyseWorkload, analyseWorkloadWithinProvider } from "@/lib/engine";
+import { analyseWorkload, analyseWorkloadWithinProvider, classifySavings } from "@/lib/engine";
 import { MODELS } from "@/lib/prices";
 import { TIERS } from "@/lib/tiers";
 import type { WorkloadLine } from "@/lib/types";
@@ -77,7 +77,11 @@ export default function Calculator() {
             <div className="space-y-6">
               <Results analysis={analysis} crossProvider={crossProvider ?? undefined} />
               {/* The key resets the box when the numbers change, so a link never shows old numbers. */}
-              <ShareReport key={JSON.stringify(validLines)} lines={validLines} />
+              <ShareReport
+                key={JSON.stringify(validLines)}
+                lines={validLines}
+                highSavings={classifySavings(analysis.monthlySavings) === "meterline"}
+              />
             </div>
           ) : (
             <p className="rounded-xl border border-dashed border-gray-300 bg-white p-6 text-sm text-gray-600">

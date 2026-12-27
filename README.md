@@ -40,7 +40,7 @@ SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SECRET_KEY=your Supabase secret key (server only, never share it)
 ```
 
-Create the database table once: open Supabase, go to SQL Editor, and run `supabase/reports.sql`.
+Create the database tables once: open Supabase, go to SQL Editor, and run `supabase/reports.sql`, then `supabase/leads.sql`.
 
 ```bash
 npm run dev          # http://localhost:3000
@@ -60,7 +60,8 @@ Without the Gemini variables the AI box says it is not set up and the manual for
 2. **Recommendations stay with your current provider by default.** An early version picked the cheapest model across all providers and showed savings of about 99%, for example moving from a GPT flagship to a small Mistral model. That ignores the cost of new SDK code, new prompts and re-testing. Now the headline saving only moves a workload between its own provider's models, and a separate box shows the extra saving if you are willing to change provider.
 3. **The AI answer is never trusted.** Every field it returns is validated in code. Unknown models are replaced with a default and marked as guessed, absurd numbers are rejected, and the number of lines is capped. If nothing usable comes back, the user gets the manual form.
 4. **Reports store only usage numbers, and only the server can touch the database.** The table has Row Level Security on and no public access. The server uses a secret key, recomputes all totals itself and validates ids, so a browser cannot write fake savings into a report.
-5. **Simple in-memory rate limits.** Limits per IP and a daily cap bound AI spend. On serverless hosting each instance has its own memory, so the limits are approximate. This is documented as a known limit, and ARCHITECTURE.md explains what to use at scale.
+5. **Email is asked for only after the results, and stored apart from the report.** The public report holds usage numbers only. Emails live in a separate table that only the server can read. No automatic email is sent yet, which is a known limit (a mail service and a verified sending domain would be needed).
+6. **Simple in-memory rate limits.** Limits per IP and a daily cap bound AI spend. On serverless hosting each instance has its own memory, so the limits are approximate. This is documented as a known limit, and ARCHITECTURE.md explains what to use at scale.
 
 ## Documents
 
